@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{notification/layout/user/layout}">
+
+<head>
+
+  <title>Welcome to SCardRecall</title>
+
+</head>
+
+<body>
+
+<div layout:fragment="body">
+
+  <h1 style="
+        margin: 0 0 20px 0;
+        color: #111827;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 36px;
+    ">
+    Welcome to SCardRecall
+  </h1>
+
+  <p style="
+        margin: 0 0 16px 0;
+        color: #374151;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 16px;
+        line-height: 26px;
+    ">
+    Hello
+    <span th:text="${userName}">John</span>,
+  </p>
+
+  <p style="
+        margin: 0 0 16px 0;
+        color: #4b5563;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+        line-height: 24px;
+    ">
+    An account has been created for you on SCardRecall.
+  </p>
+
+  <p th:if="${temporaryPassword != null}"
+     style="
+           margin: 0 0 20px 0;
+           color: #4b5563;
+           font-family: Arial, Helvetica, sans-serif;
+           font-size: 15px;
+           line-height: 24px;
+       ">
+    Your temporary password is:
+    <strong th:text="${temporaryPassword}"
+            style="color: #111827;">
+      temporary-password
+    </strong>
+  </p>
+
+  <div th:if="${temporaryPassword != null}"
+       th:replace="~{notification/fragments/alert :: warning('Please change your temporary password after signing in.')}">
+  </div>
+
+</div>
+
+</body>
+
+</html>

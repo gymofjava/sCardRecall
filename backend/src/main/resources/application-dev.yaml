@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: sCardRecall
+  datasource:
+    url: jdbc:postgresql://localhost:5432/scard_recall
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: hamed1234
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+  mail:
+    host: ${MAIL_HOST:example@email.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+app:
+  url: ${APP_URL:http://localhost:8080}
+
+  security:
+    jwt:
+      issuer: ${JWT_ISSUER:SCardRecall}
+      access-token-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION:900000} # seconds
+      refresh-token-expiration: ${JWT_REFRESH_TOKEN_EXPIRATION:2592000} # seconds
+      private-key: ${JWT_PRIVATE_KEY:file:./config/jwt-private.pem}
+      public-key: ${JWT_PUBLIC_KEY:file:./config/jwt-public.pem}
+
+    password-reset-expiration: ${PASSWORD_RESET_EXPIRATION:90000} # seconds
+
+  bootstrap:
+    super-admin:
+      email: ${SUPER_ADMIN_EMAIL}
+      password: ${SUPER_ADMIN_PASSWORD}
+      first-name: ${SUPER_ADMIN_FIRST_NAME:Super}
+      last-name: ${SUPER_ADMIN_LAST_NAME:Admin}
+
+  notification:
+    from-email: ${MAIL_FROM_EMAIL}
+    from-name: ${MAIL_FROM_NAME:SCardRecall}
+    retry:
+      fixed-delay: ${NOTIFICATION_RETRY_FIXED_DELAY:60000} # seconds
+      processing-timeout: ${NOTIFICATION_PROCESSING_TIMEOUT:PT10M}

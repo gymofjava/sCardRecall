@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{notification/layout/user/layout}">
+
+<head>
+
+    <title>Your SCardRecall account has been locked</title>
+
+</head>
+
+<body>
+
+<div layout:fragment="body">
+
+    <h1 style="
+        margin: 0 0 20px 0;
+        color: #111827;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 36px;
+    ">
+        Account locked
+    </h1>
+
+    <p style="
+        margin: 0 0 16px 0;
+        color: #374151;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 16px;
+        line-height: 26px;
+    ">
+        Your SCardRecall account has been locked.
+    </p>
+
+    <p style="
+        margin: 0 0 24px 0;
+        color: #4b5563;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+        line-height: 24px;
+    ">
+        This may happen after multiple unsuccessful sign-in attempts.
+        Please reset your password if you have forgotten or contact the system admin.
+    </p>
+
+    <div th:if="${lockedAt != null}"
+         style="
+             margin-top: 24px;
+             padding: 16px;
+             background-color: #fef2f2;
+             border-left: 4px solid #ef4444;
+         ">
+
+        <p style="
+            margin: 0;
+            color: #991b1b;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            line-height: 22px;
+        ">
+            Your account locked at:
+            <strong th:text="${lockedAt}">
+                2026-10-05 11:30 UTC
+            </strong>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

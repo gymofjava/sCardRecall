@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{notification/layout/user/layout}">
+
+<head>
+
+    <title>Your SCardRecall account has been disabled</title>
+
+</head>
+
+<body>
+
+<div layout:fragment="body">
+
+    <h1 style="
+        margin: 0 0 20px 0;
+        color: #111827;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 36px;
+    ">
+        Account disabled
+    </h1>
+
+    <p style="
+        margin: 0 0 16px 0;
+        color: #374151;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 16px;
+        line-height: 26px;
+    ">
+        Your SCardRecall account has been disabled.
+    </p>
+
+    <p th:if="${reason != null}"
+       style="
+           margin: 0 0 24px 0;
+           color: #4b5563;
+           font-family: Arial, Helvetica, sans-serif;
+           font-size: 15px;
+           line-height: 24px;
+       ">
+        Reason:
+        <span th:text="${reason}"
+              style="color: #111827;">
+            Account status changed by administrator.
+        </span>
+    </p>
+
+    <div th:replace="~{notification/fragments/alert :: warning('You will not be able to access your account while it is disabled.')}">
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<div th:fragment="footer">
+
+    <table role="presentation"
+           width="100%"
+           cellpadding="0"
+           cellspacing="0"
+           border="0">
+
+        <tr>
+            <td align="center"
+                style="padding: 24px 20px 32px 20px;">
+
+                <p style="
+                    margin: 0;
+                    color: #9ca3af;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 12px;
+                    line-height: 18px;
+                ">
+                    This is an automated message from SCardRecall.
+                </p>
+
+                <p style="
+                    margin: 8px 0 0 0;
+                    color: #9ca3af;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 12px;
+                    line-height: 18px;
+                ">
+                    &copy;
+                    <span th:text="${currentYear}">2026</span>
+                    SCardRecall. All rights reserved.
+                </p>
+
+                <p th:if="${supportEmail != null}"
+                   style="
+                       margin: 8px 0 0 0;
+                       color: #9ca3af;
+                       font-family: Arial, Helvetica, sans-serif;
+                       font-size: 12px;
+                       line-height: 18px;
+                   ">
+
+                    <a th:href="'mailto:' + ${supportEmail}"
+                       th:text="${supportEmail}"
+                       style="
+                           color: #6b7280;
+                           text-decoration: underline;
+                       ">
+                        support@example.com
+                    </a>
+
+                </p>
+
+            </td>
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<div th:fragment="header">
+
+    <table role="presentation"
+           width="100%"
+           cellpadding="0"
+           cellspacing="0"
+           border="0">
+
+        <tr>
+            <td align="center"
+                style="padding: 32px 24px 28px 24px;">
+
+                <a th:href="${applicationUrl}"
+                   style="
+                       color: #2563eb;
+                       font-family: Arial, Helvetica, sans-serif;
+                       font-size: 26px;
+                       font-weight: 700;
+                       line-height: 32px;
+                       text-decoration: none;
+                   ">
+                    SCardRecall
+                </a>
+
+            </td>
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="x-apple-disable-message-reformatting">
+
+    <meta name="format-detection"
+          content="telephone=no,date=no,address=no,email=no,url=no">
+
+    <title layout:title-pattern="$CONTENT_TITLE | SCardRecall">
+        SCardRecall
+    </title>
+
+    <style>
+        html,
+        body {
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        body {
+            background-color: #f4f6f8;
+            color: #1f2937;
+            font-family: Arial, Helvetica, sans-serif;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        table {
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        img {
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .email-wrapper {
+            width: 100%;
+            background-color: #f4f6f8;
+        }
+
+        .email-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .content-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+        }
+
+        @media only screen and (max-width: 620px) {
+            .email-container {
+                width: 100% !important;
+            }
+
+            .content-card {
+                border-radius: 0 !important;
+            }
+
+            .content-padding {
+                padding: 28px 20px !important;
+            }
+        }
+    </style>
+
+    <th:block layout:fragment="head-extra"></th:block>
+
+</head>
+
+<body>
+
+<table role="presentation"
+       class="email-wrapper"
+       width="100%"
+       cellpadding="0"
+       cellspacing="0"
+       border="0">
+
+    <tr>
+        <td align="center">
+
+            <table role="presentation"
+                   class="email-container"
+                   width="100%"
+                   cellpadding="0"
+                   cellspacing="0"
+                   border="0">
+
+                <tr>
+                    <td layout:fragment="content">
+                    </td>
+                </tr>
+
+            </table>
+
+        </td>
+    </tr>
+
+</table>
+
+</body>
+
+</html>
